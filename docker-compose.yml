@@ -1,0 +1,17 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      PORT: "8080"
+      TRUST_PROXY: "1"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+  frontend:
+    build: ./frontend
+    ports: ["${WEB_PORT:-8089}:80"]
+    depends_on:
+      backend:
+        condition: service_healthy

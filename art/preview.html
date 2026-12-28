@@ -1,0 +1,14 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>Dragon Sweeper sprites</title>
+<style>body{margin:0;padding:16px;background:#56658a;color:#fff;font:16px Tahoma,sans-serif}button{font:inherit;margin:3px;padding:6px 12px;border:0;border-radius:8px;background:#fff3;color:#fff;cursor:pointer}button.on{background:#ffd23f;color:#222}#g{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}figure{margin:0;text-align:center;background:#0002;border-radius:12px;padding:6px}i{display:block;width:256px;height:256px}</style>
+<div id="b"></div><div id="g"></div>
+<script>
+const TH={idle:'ยืนเฉยๆ',eat:'ป้อนอาหาร',happy:'ดีใจ',bomb:'โดนระเบิด',frozen:'โดนแช่แข็ง',win:'ชนะ',peek:'แอบมองจากไข่',hatch:'ฟักจากไข่',grow:'ตัวเล็ก → วัยรุ่น',adult:'วัยรุ่น → เต็มวัย',ember:'Ember อุ่นไข่',marin:'Marin ฟองน้ำ',sylvan:'Sylvan เกราะราก',zephyr:'Zephyr ลมสลับ',sol:'Sol ส่องแสง',nyx:'Nyx แอบกิน'}
+const E=['fire','water','earth','wind','light','dark'],D=['idle','eat','happy','bomb','frozen','win'],V=['hatch','grow','adult']
+const S={egg:['idle','eat','bomb','frozen','peek'],skills:['ember','marin','sylvan','zephyr','sol','nyx']}
+for(const e of E){for(const s of['baby','teen','adult'])S[e+'-'+s]=D;S[e+'-evolve']=V}
+let live=[]
+function show(n){g.innerHTML='';live=S[n].map((a,y)=>{const f=document.createElement('figure'),i=document.createElement('i');i.style.background=`url(../frontend/public/sprites/${n}.webp)`;f.append(i,TH[a]);g.append(f);return[i,y,n=='skills'||n.endsWith('evolve')?16:12]});for(const x of b.children)x.className=x.textContent==n?'on':''}
+for(const n in S){const x=document.createElement('button');x.textContent=n;x.onclick=()=>show(n);b.append(x)}
+setInterval(()=>{const t=Math.floor(performance.now()/90);for(const[i,y,n]of live)i.style.backgroundPosition=`${-(Math.min(t%(n+4),n-1))*256}px ${-y*256}px`},45)
+show('fire-baby')
+</script></html>
